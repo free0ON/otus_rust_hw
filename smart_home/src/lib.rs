@@ -233,6 +233,15 @@ macro_rules! hash_map_device {
     }
     };
 }
+#[macro_export]
+macro_rules! new_device {
+    ($id:expr, $name:expr, $type:expr, $state:expr, $address_port:expr) => {
+        match $type {
+            "Thermometer" => Thermometer::new($id, $name, -50.0, 50.0, $address_port, 1000),
+            "Socket" => Socket::new($id, $name, $state, 1000.0, $address_port),
+        }
+    };
+}
 
 pub trait Device: Any + Reportable {
     fn get_id(&self) -> &str;
